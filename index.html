@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#20204A">
+<title>Tucksave</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F3FA;--card:#fff;--field:#fff;--tx:#1A1A3D;--mu:#686888;--br:#E3E1F0;--ink:#20204A;--gold:#FFB627;--ok:#1F9E75;--bad:#D6453A;--hd:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10102A;--card:#1A1A3A;--field:#14142F;--tx:#EEEDFA;--mu:#9C9ABF;--br:#2D2D56;--ink:#27275C;--bad:#FF7F73;color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{max-width:460px;margin:0 auto;padding:max(20px,env(safe-area-inset-top,0px)) 20px 120px}
+h1{font:700 30px/1.1 var(--hd);letter-spacing:-.02em;margin:18px 0 8px}h2{font:700 18px/1.2 var(--hd);margin:28px 0 10px}p{margin:4px 0}
+.mu{color:var(--mu);font-size:14px}.sub{color:var(--mu);margin:0 0 22px;max-width:36ch}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px var(--hd);letter-spacing:-.01em}.lg{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--ink)}
+.steps{display:flex;gap:5px;margin:26px 0 6px}.steps i{flex:1;height:4px;border-radius:2px;background:var(--br)}.steps i.on{background:var(--gold)}
+.uses{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.uses span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--br);color:var(--mu)}
+label{display:block;font-size:14px;font-weight:500;margin:0 0 6px}
+input,select,textarea{width:100%;padding:14px;border:1.5px solid var(--br);border-radius:14px;background:var(--field);color:var(--tx);font:inherit;margin:0 0 16px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+button{font:600 16px Figtree,system-ui,sans-serif;border:0;border-radius:999px;padding:14px 20px;background:var(--gold);color:#20204A;cursor:pointer;width:100%;margin-top:6px;transition:transform .12s}
+button:active{transform:scale(.98)}button.s{background:transparent;color:var(--tx);border:1.5px solid var(--br)}button.d{background:transparent;color:var(--bad);border:1.5px solid var(--bad)}
+button.ic{width:44px;height:44px;padding:0;margin:0;display:grid;place-items:center;background:var(--card);color:var(--tx);border:1px solid var(--br)}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin:0 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hero{background:var(--ink);color:#fff;border-radius:28px;padding:24px 22px 20px;margin:18px 0 8px}
+.hero .mu{color:#B9B8DD}.big{font:700 40px/1.05 var(--hd);letter-spacing:-.03em;margin:6px 0 18px}
+.split{display:flex;border-top:1px solid #ffffff26;padding-top:14px}.split div{flex:1}.split div+div{padding-left:16px;border-left:1px solid #ffffff26}.split b{display:block;font:600 17px var(--hd)}
+.card{background:var(--card);border:1px solid var(--br);border-radius:20px;padding:18px;margin:12px 0}
+.plan{cursor:pointer}.plan .t{font:700 18px var(--hd)}.chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--mu)}
+.left{font:700 24px var(--hd);letter-spacing:-.02em;margin:14px 0 12px}.left small{font:400 14px Figtree;color:var(--mu);letter-spacing:0}
+.run{display:flex;gap:3px;margin:0 0 8px}.run i{flex:1;height:10px;border-radius:5px;background:var(--br)}.run i.on{background:var(--gold)}
+.anim .run i.on{animation:tuck .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*35ms)}@keyframes tuck{from{transform:scaleY(.15);opacity:0}}
+.cur{display:flex;background:#ffffff1f;border-radius:999px;padding:3px;gap:2px}.cur button{width:auto;margin:0;padding:6px 13px;font-size:13px;background:transparent;color:#D5D4EE}.cur button.on{background:var(--gold);color:#20204A}
+.empty{border-style:dashed;text-align:center;padding:30px 18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--br)}.row:last-child{border:0}.row span:first-child{color:var(--mu)}
+.tl{margin:0;padding:0 0 0 18px;list-style:none;border-left:2px solid var(--br)}.tl li{position:relative;display:flex;justify-content:space-between;gap:10px;padding:9px 0}
+.tl li:before{content:"";position:absolute;left:-25px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--br);border:2px solid var(--card)}.tl li.sent:before{background:var(--ok)}.tl li.pending_approval:before{background:var(--gold)}
+.note{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mu);margin:0 0 16px}.note b{color:var(--tx)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}.pills button{width:auto;margin:0;padding:9px 15px;background:var(--field);color:var(--tx);border:1.5px solid var(--br);font-weight:500;font-size:15px}.pills button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0 0 16px}
+code{display:block;word-break:break-all;font-size:14px;background:var(--bg);padding:12px;border-radius:12px;margin:8px 0}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--ink);border-radius:999px;padding:6px;display:flex;gap:4px;box-shadow:0 10px 30px #14143c55}
+nav button{width:auto;margin:0;padding:11px 14px;background:transparent;color:#B9B8DD;display:flex;gap:8px;align-items:center;font-size:14px}nav button.on{background:var(--gold);color:#20204A;padding:11px 18px}nav .lb{display:none}nav .on .lb{display:inline}
+.who{display:flex;gap:14px;align-items:center;margin:20px 0}.av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--gold);font:700 22px var(--hd);flex:none}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin:8px 0 0;padding:16px 18px;border-radius:18px;background:var(--card);color:var(--tx);border:1px solid var(--br);font-weight:500;text-align:left}.lrow:after{content:"›";color:var(--mu);font-size:20px}.lrow .mu{margin-left:auto}
+.okm{color:var(--ok);font-size:14px;margin:0 0 8px}.chip.ok{color:var(--ok)}.chip.bad{color:var(--bad)}.sm{width:auto;padding:8px 14px;font-size:14px;margin:0}input:disabled{opacity:.6}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div style="text-align:center;font:500 13px Figtree,system-ui,sans-serif;padding:8px 12px;background:#FFB627;color:#20204A">Demo mode: nothing is real. Use any 6-digit code and any 11-digit BVN. Data stays in this browser.</div><div id="app"></div>
+<script>
+// DEMO MODE: replaces the server with an in-browser mock so the app runs as a single page. No real money, SMS or bank is involved.
+(()=>{const U={NGN:100,USDT:1e6},K="tucksave_demo_v1",real=window.fetch.bind(window);
+let D={users:{},plans:[],n:1};try{D=JSON.parse(localStorage.getItem(K))||D}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch{}};
+const rnd=n=>Array.from({length:n},()=>Math.floor(Math.random()*10)).join("");
+const add=(d,f)=>{d=new Date(d);f==="weekly"?d.setDate(d.getDate()+7):f==="yearly"?d.setFullYear(d.getFullYear()+1):d.setMonth(d.getMonth()+(f==="bimonthly"?2:1));return d};
+const E=(s,m)=>{throw {s,m}};
+const me=h=>{const c=(h||"").replace(/^Bearer (tok|setup):/,"");const u=D.users[c];if(!u||!/^Bearer (tok|setup):/.test(h||""))E(401,"Session expired. Log in again.");return u};
+const code=c=>{let h=0;for(const ch of c)h=(h*31+ch.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().padStart(8,"0").slice(0,8)};
+const pf=u=>({id:u.id,contact:u.contact,full_name:u.name,email:u.email||null,phone_number:u.phone||null,avatar_url:null,kyc_status:u.kyc,face_id_enabled:!!u.face,pin_updated_at:u.pinAt||null,password_updated_at:u.pwAt||null,created_at:new Date().toISOString(),identity:u.kyc==="approved"?{status:"verified",document_type:"BVN/NIN",document_last4:u.last4||"0000",verified_at:new Date().toISOString()}:{status:"pending"},code:code(u.contact)});
+async function route(p,m,b,h){
+ if(p==="/auth/signup"){const c=String(b.contact||"").trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(c)&&!/^0\d{10}$/.test(c))E(400,"Enter a valid email or phone");if(D.users[c]?.pw)E(409,"Account already exists. Log in.");D.users[c]=D.users[c]||{id:"u"+D.n++,contact:c,kyc:"none",role:"user"};return{ok:true}}
+ if(p==="/auth/verify-otp"){const c=String(b.contact||"").trim().toLowerCase();if(!D.users[c]||!/^\d{6}$/.test(String(b.code)))E(400,"Enter any 6 digits (demo)");return{setupToken:"setup:"+c}}
+ if(p==="/auth/set-password"){const u=me((h||"").replace("Bearer setup:","Bearer tok:"));if(String(b.password||"").length<8)E(400,"Password must be at least 8 characters");u.pw=b.password;return{token:"tok:"+u.contact}}
+ if(p==="/auth/login"){const u=D.users[String(b.contact||"").trim().toLowerCase()];if(!u?.pw||u.pw!==b.password)E(401,"Invalid credentials");return{token:"tok:"+u.contact}}
+ const u=me(h);
+ if(p==="/kyc"){if(!b.fullName||!/^\d{11}$/.test(b.idNumber)||!b.dob)E(400,"Full name, 11-digit BVN/NIN and date of birth required");u.name=b.fullName;u.last4=String(b.idNumber).slice(-4);u.kyc="approved";u.w=u.w||{NGN:{balance:0,ref:"9"+rnd(9)},USDT:{balance:0,ref:"T"+rnd(33)}};save();return{}}
+ if(p==="/pin"){if(!/^\d{4}$/.test(String(b.pin)))E(400,"PIN must be 4 digits");u.pin=u.pin||String(b.pin);save();return{ok:true}}
+ if(p==="/me"){const act=D.plans.filter(x=>x.owner===u.contact&&x.status==="active");return{user:{id:u.id,contact:u.contact,full_name:u.name,kyc_status:u.kyc,role:"user",has_pin:!!u.pin},wallets:Object.entries(u.w||{}).map(([c,w])=>({currency:c,balance:w.balance,deposit_ref:w.ref})),locked:["NGN","USDT"].map(c=>({currency:c,locked:act.filter(x=>x.currency===c).reduce((a,x)=>a+x.balance,0)})).filter(x=>x.locked>0),units:U,dev:true}}
+ if(p==="/dev/credit"){const c=b.currency;if(!U[c]||!(+b.amount>0))E(400,"Bad request");u.w[c].balance+=Math.round(b.amount*U[c]);save();return{ok:true}}
+ if(p==="/plans"&&m==="GET")return D.plans.filter(x=>x.owner===u.contact).map(({payouts,owner,...x})=>x).reverse();
+ if(p==="/plans"&&m==="POST"){const{title,currency,amount,frequency,count,bank,account,address,pin}=b;if(!U[currency]||!title||!(count>=1&&count<=60))E(400,"Invalid plan");
+  const t=Math.round(+amount*U[currency]);if(!(t>=(currency==="NGN"?50000:50)*U[currency]))E(400,"Minimum deposit is "+(currency==="NGN"?"50000 NGN":"50 USDT"));
+  if(currency==="NGN"?!(bank&&/^\d{10}$/.test(account)):!/^T[A-Za-z0-9]{33}$/.test(address||""))E(400,"Invalid payout destination");
+  if(String(pin)!==u.pin)E(400,"Wrong PIN");if(u.w[currency].balance<t)E(402,"Insufficient wallet balance");
+  u.w[currency].balance-=t;const id="p"+D.n++,per=Math.floor(t/count);let d=new Date();const payouts=[];for(let i=1;i<=count;i++){d=add(d,frequency);payouts.push({seq:i,amount:i===count?t-per*(count-1):per,due_date:d.toISOString(),status:"scheduled",sent_at:null})}
+  D.plans.push({id,owner:u.contact,title,currency,frequency,initial:t,balance:t,payout_count:count,dest_bank:bank||null,dest_account:account||null,dest_address:address||null,status:"active",payouts});save();return{id}}
+ if(p==="/profile"&&m==="GET")return pf(u);
+ if(p==="/profile"&&m==="PATCH"){if(b.email&&!/^\S+@\S+\.\S+$/.test(b.email))E(400,"Enter a valid email");if(b.phone_number&&!/^\+?\d{10,15}$/.test(b.phone_number))E(400,"Enter a valid phone number");u.email=b.email||null;u.phone=b.phone_number||null;save();return{ok:true}}
+ const L=k=>(u[k]=u[k]||[]),now=()=>new Date().toISOString();
+ if(m==="GET"&&p==="/bank-accounts")return L("banks").slice().reverse();
+ if(m==="GET"&&p==="/beneficiaries")return L("bens").slice().reverse();
+ if(m==="GET"&&p==="/support/tickets")return L("tix").slice().reverse();
+ if(m==="POST"&&p==="/bank-accounts"){if(!b.bank_name||!/^\d{10}$/.test(b.account_number)||!String(b.account_name||"").trim())E(400,"Bank, 10-digit account number and account name are required");L("banks").push({id:"b"+D.n++,bank_name:b.bank_name,account_number:b.account_number,account_name:b.account_name,is_primary:!u.banks.length,is_verified:false,created_at:now()});save();return{ok:true}}
+ let q=p.match(/^\/bank-accounts\/([^/]+)(\/primary)?$/);if(q){const i=L("banks").findIndex(x=>x.id===q[1]);if(i<0)E(404,"Not found");if(q[2]){u.banks.forEach(x=>x.is_primary=false);u.banks[i].is_primary=true}else{const was=u.banks[i].is_primary;u.banks.splice(i,1);if(was&&u.banks[0])u.banks[0].is_primary=true}save();return{ok:true}}
+ if(m==="POST"&&p==="/beneficiaries"){if(!String(b.full_name||"").trim()||!/^\d{10}$/.test(b.account_number))E(400,"Name and 10-digit account number are required");L("bens").push({id:"n"+D.n++,full_name:b.full_name,account_number:b.account_number,bank_name:b.bank_name||null,nickname:b.nickname||null,created_at:now()});save();return{ok:true}}
+ q=p.match(/^\/beneficiaries\/([^/]+)$/);if(q){u.bens=L("bens").filter(x=>x.id!==q[1]);save();return{ok:true}}
+ if(p==="/security/face-id"){u.face=!!b.enabled;save();return{ok:true}}
+ if(p==="/security/pin"){if(!/^\d{4}$/.test(String(b.newPin)))E(400,"New PIN must be 4 digits");if(String(b.currentPin)!==u.pin)E(400,"Wrong PIN");u.pin=String(b.newPin);u.pinAt=now();save();return{ok:true}}
+ if(p==="/security/password"){if(String(b.newPassword||"").length<8)E(400,"New password must be at least 8 characters");if(b.currentPassword!==u.pw)E(400,"Current password is wrong");u.pw=b.newPassword;u.pwAt=now();save();return{ok:true}}
+ if(p==="/referrals")return{code:code(u.contact),invited:0,completed:0,rewards:0};
+ if(p==="/reviews"){if(!(b.rating>=1&&b.rating<=5))E(400,"Pick a rating from 1 to 5");return{ok:true}}
+ if(m==="POST"&&p==="/support/tickets"){if(!String(b.subject||"").trim()||!String(b.message||"").trim())E(400,"Add a subject and a message");L("tix").push({id:"t"+D.n++,subject:b.subject,message:b.message,status:"open",created_at:now()});save();return{ok:true}}
+ let r=p.match(/^\/plans\/([^/]+)(\/break)?$/);if(r){const x=D.plans.find(q=>q.id===r[1]&&q.owner===u.contact);if(!x)E(404,"Not found");
+  if(!r[2])return{...x};if(String(b.pin)!==u.pin)E(400,"Wrong PIN");if(x.status!=="active")E(404,"No active plan");const fee=Math.round(x.balance*.05),ref=x.balance-fee;
+  u.w[x.currency].balance+=ref;x.status="broken";x.balance=0;x.payouts.forEach(o=>{if(o.status==="scheduled")o.status="cancelled"});save();return{refund:ref,fee}}
+ E(404,"Not available in demo")}
+window.fetch=async(url,o={})=>{if(typeof url!=="string"||!url.startsWith("/"))return real(url,o);
+ try{const h=o.headers||{},j=await route(url.split("?")[0],o.method||"GET",o.body?JSON.parse(o.body):{},h.Authorization);return new Response(JSON.stringify(j),{status:200,headers:{"Content-Type":"application/json"}})}
+ catch(e){if(!e||!e.s)throw e;return new Response(JSON.stringify({error:e.m}),{status:e.s,headers:{"Content-Type":"application/json"}})}}})();
+</script>
+<script>
+const U={NGN:100,USDT:1e6},MIN={NGN:50000,USDT:50},BANKS=["Opay","Kuda","GTBank","Access Bank","Zenith Bank","UBA","First Bank","Moniepoint","PalmPay"];
+const FQ={weekly:"Weekly",monthly:"Monthly",bimonthly:"Bi-monthly (every 2 months)",yearly:"Yearly"},PL={weekly:"Weekly",monthly:"Monthly",bimonthly:"Every 2 months",yearly:"Yearly"};
+const ST={sent:"Paid",scheduled:"Scheduled",pending_approval:"Awaiting approval",failed:"Failed",rejected:"Rejected",cancelled:"Cancelled"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fm=(n,c)=>(c==="USDT"?"USDT ":"₦")+(Number(n)/U[c]).toLocaleString("en-US",{maximumFractionDigits:2});
+const dt=d=>new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}),$=i=>document.getElementById(i),val=i=>($(i)||{}).value||"";
+const svg=p=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={home:svg('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>'),add:svg('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'),dep:svg('<path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M4 18v2h16v-2"/>'),back:svg('<path d="M15 5l-7 7 7 7"/>'),usr:svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),out:svg('<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>')};
+const LOGO='<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="#FFB627"><rect x="1" y="2" width="4" height="18" rx="2"/><rect x="7" y="5" width="4" height="15" rx="2" opacity=".85"/><rect x="13" y="9" width="4" height="11" rx="2" opacity=".7"/><rect x="19" y="14" width="3" height="6" rx="1.5" opacity=".55"/></g></svg>';
+let S={v:"login",tab:"home",tok:null,setup:null,contact:"",me:null,plans:[],sel:null,err:"",seen:false,cur:"NGN",sub:null,msg:"",pf:null,banks:[],bens:[],ref:null,tix:[]};
+try{S.tok=sessionStorage.getItem("t")}catch{}
+
+async function api(p,m="GET",b,t){t=t||S.tok;const r=await fetch(p,{method:m,headers:{"Content-Type":"application/json",...(t?{Authorization:"Bearer "+t}:{})},body:b?JSON.stringify(b):undefined});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||"Request failed"),{s:r.status});return j}
+const run=fn=>async(...a)=>{S.err="";S.msg="";try{await fn(...a)}catch(e){if(e.s===401&&S.v==="main"){logout();return}S.err=e.message;R()}};
+function setTok(t){S.tok=t;try{t?sessionStorage.setItem("t",t):sessionStorage.removeItem("t")}catch{}}
+function logout(){setTok(null);S.me=null;S.sel=null;S.v="login";R()}
+async function load(){S.me=await api("/me");S.plans=await api("/plans");const u=S.me.user;S.v=u.kyc_status!=="approved"?"kyc":!u.has_pin?"pin":"main";R()}
+
+const login=run(async()=>{const r=await api("/auth/login","POST",{contact:val("c"),password:val("p")});setTok(r.token);await load()});
+const signup=run(async()=>{S.contact=val("c").trim();await api("/auth/signup","POST",{contact:S.contact,referralCode:val("rc").trim()});S.v="otp";R()});
+const otp=run(async()=>{const r=await api("/auth/verify-otp","POST",{contact:S.contact,code:val("o")});S.setup=r.setupToken;S.v="pass";R()});
+const pass=run(async()=>{if(val("p1")!==val("p2"))throw new Error("Passwords don’t match");const r=await api("/auth/set-password","POST",{password:val("p1")},S.setup);setTok(r.token);await load()});
+const kyc=run(async()=>{await api("/kyc","POST",{fullName:val("kn"),idNumber:val("kb"),dob:val("kd")});await load()});
+const pin=run(async()=>{if(val("n1")!==val("n2"))throw new Error("PINs don’t match");await api("/pin","POST",{pin:val("n1")});await load()});
+const open=run(async id=>{S.sel=await api("/plans/"+id);R()});
+const brk=run(async()=>{if(!confirm("Break this plan? A 5% fee applies to the remaining balance."))return;await api("/plans/"+S.sel.id+"/break","POST",{pin:val("bp")});S.sel=null;S.tab="home";await load()});
+const mkp=run(async()=>{if(!$("ag").checked)throw new Error("Please accept the lock-up terms");
+ await api("/plans","POST",{title:val("t").trim(),currency:val("cu"),amount:val("am"),frequency:val("fq"),count:+val("ct"),bank:val("bk"),account:val("ac"),address:val("wa"),pin:val("pn")});S.tab="home";await load()});
+const dev=run(async c=>{await api("/dev/credit","POST",{currency:c,amount:val("d"+c)});await load()});
+const setCur=c=>{S.cur=c;R()};
+const tab=t=>{S.tab=t;S.sel=null;S.err="";R()};
+const cp=async(t,b)=>{try{await navigator.clipboard.writeText(t);b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)}catch{}};
+const E=()=>`<p class="err" role="alert">${esc(S.err)}</p>`;
+
+const logo=`<div class="brand"><span class="lg">${LOGO}</span>Tucksave</div>`;
+const step=n=>`<div class="steps" aria-hidden="true">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div><p class="mu">Step ${n} of 5</p>`;
+const f=(n,t,sub,body,btn,fn,extra="")=>`${logo}${n?step(n):""}<h1>${t}</h1><p class="sub">${sub}</p>${body}${E()}<button onclick="${fn}()">${btn}</button>${extra}`;
+function R(){const A=$("app");let h="";
+ if(S.v==="login")h=f(0,"Lock it once.<br>Get paid on time.","Tucksave pays out your lump sum weekly, monthly or yearly, so it lasts.",`<label for="c">Email or phone</label><input id="c" autocomplete="username"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password">`,"Log in","login",`<button class="s" onclick="S.v='signup';S.err='';R()">Create an account</button><div class="uses"><span>Student allowances</span><span>Staff salaries</span><span>Lump sums</span></div>`);
+ else if(S.v==="signup")h=f(1,"Create your account","We’ll send a code to confirm it’s you.",`<label for="c">Email or phone number</label><input id="c" placeholder="you@mail.com or 0803…"><label for="rc">Referral code <span class="mu">(optional)</span></label><input id="rc" autocapitalize="characters">`,"Send code","signup",`<button class="s" onclick="S.v='login';S.err='';R()">I already have an account</button>`);
+ else if(S.v==="otp")h=f(2,"Enter your code",`We sent a 6-digit code to ${esc(S.contact)}.`,`<label for="o">Verification code</label><input id="o" inputmode="numeric" maxlength="6" autocomplete="one-time-code">`,"Verify","otp");
+ else if(S.v==="pass")h=f(3,"Choose a password","Use at least 8 characters.",`<label for="p1">Password</label><input id="p1" type="password" autocomplete="new-password"><label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password">`,"Continue","pass");
+ else if(S.v==="kyc")h=f(4,"Verify your identity","We need this before we can open your Naira account and USDT wallet.",`<label for="kn">Full name, as on your ID</label><input id="kn"><label for="kb">BVN or NIN</label><input id="kb" inputmode="numeric" maxlength="11" placeholder="11 digits"><label for="kd">Date of birth</label><input id="kd" type="date">`,"Verify identity","kyc");
+ else if(S.v==="pin")h=f(5,"Set a transaction PIN","You’ll enter it to lock money and to break a plan.",`<label for="n1">4-digit PIN</label><input id="n1" type="password" inputmode="numeric" maxlength="4"><label for="n2">Confirm PIN</label><input id="n2" type="password" inputmode="numeric" maxlength="4">`,"Save PIN and finish","pin");
+ else h=userV();
+ A.innerHTML=h;if(S.v==="main"&&!S.sel)A.insertAdjacentHTML("beforeend",`<nav aria-label="Main">${[["home","Home","home"],["new","New plan","add"],["dep","Deposit","dep"],["profile","Profile","usr"]].map(t=>`<button class="${S.tab===t[0]?"on":""}" onclick="${t[0]==="profile"?"goProfile()":"tab('"+t[0]+"')"}" aria-label="${t[1]}">${I[t[2]]}<span class="lb">${t[1]}</span></button>`).join("")}</nav>`)}
+
+const runway=p=>{const n=p.payout_count,l=Math.max(0,Math.min(n,Math.round(Number(p.balance)/Number(p.initial)*n)));return`<div class="run">${Array.from({length:n},(_,i)=>`<i class="${i<l?"on":""}" style="--i:${i}"></i>`).join("")}</div><p class="mu">${l} of ${n} payouts left</p>`};
+function userV(){const m=S.me,w=Object.fromEntries(m.wallets.map(x=>[x.currency,x])),lk=Object.fromEntries(m.locked.map(x=>[x.currency,Number(x.locked)])),av=c=>Number(w[c]?.balance||0),tot=c=>av(c)+(lk[c]||0);
+ if(S.tab==="profile")return profileV();
+ if(S.sel){const p=S.sel,c=p.currency;return`<div class="top"><button class="ic" onclick="S.sel=null;S.err='';R()" aria-label="Back">${I.back}</button><span class="chip">${esc(FQ[p.frequency].split(" ")[0])}</span></div><h1>${esc(p.title)}</h1>
+ <div class="card plan" style="cursor:default"><div class="left">${fm(p.balance,c)} <small>left of ${fm(p.initial,c)}</small></div>${runway(p)}</div>
+ <div class="card"><div class="row"><span>Payouts</span><b>${p.payout_count}, ${esc(FQ[p.frequency].split(" ")[0].toLowerCase())}</b></div><div class="row"><span>Paid to</span><b>${esc(p.dest_bank?p.dest_bank+" "+p.dest_account.slice(0,4)+"••••••":p.dest_address.slice(0,8)+"…")}</b></div><div class="row"><span>Status</span><b>${esc(p.status)}</b></div></div>
+ <h2>Payout schedule</h2><div class="card"><ul class="tl">${p.payouts.map(x=>`<li class="${esc(x.status)}"><span>${esc(ST[x.status]||x.status)} <span class="mu">${dt(x.sent_at||x.due_date)}</span></span><b>${fm(x.amount,c)}</b></li>`).join("")}</ul></div>
+ ${p.status==="active"?`<h2>Need it sooner?</h2><p class="note">Your money is locked until the last payout. Breaking the plan early costs <b>5%</b> of what’s left (${fm(Number(p.balance)*.05,c)}).</p>${E()}<label for="bp">Transaction PIN</label><input id="bp" type="password" inputmode="numeric" maxlength="4"><button class="d" onclick="brk()">Break plan and withdraw</button>`:""}`}
+ if(S.tab==="new")return`${logo}<h1>New payout plan</h1><p class="sub">Choose how much to lock and how often you want to be paid.</p><p class="mu" style="margin-bottom:16px">Available: ${fm(av("NGN"),"NGN")} and ${fm(av("USDT"),"USDT")}</p>
+ <label for="t">Plan name</label><input id="t" placeholder="Food, Adebowale’s allowance, Staff salaries">
+ <label>Currency</label><input type="hidden" id="cu" value="NGN"><div class="pills"><button class="on" onclick="pick('cu','NGN',this)">Naira</button><button onclick="pick('cu','USDT',this)">USDT</button></div>
+ <label for="am">Amount to lock <span class="mu">(minimum <span id="mn">₦50,000</span>)</span></label><input id="am" type="number" min="0" inputmode="decimal" oninput="pv()">
+ <label>How often</label><input type="hidden" id="fq" value="monthly"><div class="pills">${Object.entries(PL).map(([k,v])=>`<button class="${k==="monthly"?"on":""}" onclick="pick('fq','${k}',this)">${v}</button>`).join("")}</div>
+ <label for="ct">Number of payouts</label><input id="ct" type="number" min="1" max="60" value="6" oninput="pv()">
+ <div id="pv" class="note">Enter an amount to see each payout.</div><div id="ds">${destH("NGN")}</div>
+ <p class="note">Once locked, you can’t withdraw until the last payout. Breaking a plan early costs 5%. Our payment team reviews every payout before it’s sent.</p>
+ <label class="chk" for="ag"><input id="ag" type="checkbox">I understand and agree</label><label for="pn">Transaction PIN</label><input id="pn" type="password" inputmode="numeric" maxlength="4">${E()}<button onclick="mkp()">Lock my money</button>`;
+ if(S.tab==="dep")return`${logo}<h1>Add money</h1><p class="sub">Transfers show up in your balance within minutes.</p>
+ <div class="card"><h2 style="margin:0">Naira</h2><p class="mu">Transfer from any bank to your Safe Haven MFB account.</p><code>${esc(w.NGN?.deposit_ref)}</code><button class="s" onclick="cp('${esc(w.NGN?.deposit_ref)}',this)">Copy</button>${m.dev?`<hr style="border:0;border-top:1px solid var(--br);margin:16px 0"><input id="dNGN" type="number" placeholder="Test amount in ₦"><button class="s" onclick="dev('NGN')">Add test money (dev only)</button>`:""}</div>
+ <div class="card"><h2 style="margin:0">USDT</h2><p class="mu">Send only USDT on the TRON (TRC20) network to this address.</p><code>${esc(w.USDT?.deposit_ref)}</code><button class="s" onclick="cp('${esc(w.USDT?.deposit_ref)}',this)">Copy</button>${m.dev?`<hr style="border:0;border-top:1px solid var(--br);margin:16px 0"><input id="dUSDT" type="number" placeholder="Test amount in USDT"><button class="s" onclick="dev('USDT')">Add test USDT (dev only)</button>`:""}</div>${E()}`;
+ const act=S.plans.filter(p=>p.status==="active"),an=!S.seen;S.seen=true;
+ return`<div class="top">${logo}<button class="ic" onclick="logout()" aria-label="Log out">${I.out}</button></div>
+ <div class="hero"><div class="top"><p class="mu">Hello, ${esc((m.user.full_name||"there").split(" ")[0])}</p><div class="cur" role="group" aria-label="Currency">${[["NGN","₦ Naira"],["USDT","USDT"]].map(([k,l])=>`<button class="${S.cur===k?"on":""}" aria-pressed="${S.cur===k}" onclick="setCur('${k}')">${l}</button>`).join("")}</div></div>
+ <p class="mu" style="margin-top:14px">Total balance</p><div class="big">${fm(tot(S.cur),S.cur)}</div>
+ <div class="split"><div><p class="mu">Locked in plans</p><b>${fm(lk[S.cur]||0,S.cur)}</b></div><div><p class="mu">Available</p><b>${fm(av(S.cur),S.cur)}</b></div></div></div>
+ <h2>Your payout plans</h2><div class="${an?"anim":""}">${act.map(p=>`<div class="card plan" onclick="open('${esc(p.id)}')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')open('${esc(p.id)}')"><div class="top"><span class="t">${esc(p.title)}</span><span class="chip">${esc(FQ[p.frequency].split(" ")[0])}</span></div><div class="left">${fm(p.balance,p.currency)} <small>left of ${fm(p.initial,p.currency)}</small></div>${runway(p)}</div>`).join("")||`<div class="card empty"><p><b>No plans yet</b></p><p class="mu">Add money, then lock it into a plan that pays you on your schedule.</p><button onclick="tab('dep')">Add money</button></div>`}</div>`}
+const destH=c=>c==="NGN"?`<label for="bk">Pay out to</label><select id="bk">${BANKS.map(b=>`<option>${b}</option>`).join("")}</select><label for="ac">Account number</label><input id="ac" inputmode="numeric" maxlength="10">`:`<label for="wa">USDT wallet address (TRC20)</label><input id="wa" placeholder="Starts with T">`;
+function pick(g,v,b){$(g).value=v;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));if(g==="cu")dest();else if(g==="fq")pv()}
+function dest(){const c=val("cu");$("mn").textContent=(c==="USDT"?"USDT ":"₦")+MIN[c].toLocaleString();$("ds").innerHTML=destH(c);pv()}
+function pv(){const a=+val("am"),n=Math.max(1,+val("ct")|0),c=val("cu");$("pv").innerHTML=a>0?`You’ll get <b>${(c==="USDT"?"USDT ":"₦")+(a/n).toLocaleString("en-US",{maximumFractionDigits:2})}</b> in each of ${n} payouts.`:"Enter an amount to see each payout."}
+
+const OK=()=>S.msg?`<p class="okm" role="status">${esc(S.msg)}</p>`:"";
+const ini=n=>String(n||"?").split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase(),mask=a=>"•••• "+String(a||"").slice(-4);
+const goProfile=run(async()=>{S.pf=await api("/profile");S.tab="profile";S.sub=null;S.sel=null;R()});
+const openSub=run(async k=>{S.pf=await api("/profile");if(k==="banks")S.banks=await api("/bank-accounts");if(k==="bens")S.bens=await api("/beneficiaries");if(k==="ref")S.ref=await api("/referrals");if(k==="help")S.tix=await api("/support/tickets");S.sub=k;R()});
+const back=()=>{S.sub=null;S.err="";S.msg="";R()};
+const reload=async(k,path)=>{S[k]=await api(path)};
+const saveProf=run(async()=>{await api("/profile","PATCH",{email:val("em").trim(),phone_number:val("ph").trim()});await reload("pf","/profile");S.msg="Saved";R()});
+const addBank=run(async()=>{await api("/bank-accounts","POST",{bank_name:val("bn"),account_number:val("an").trim(),account_name:val("nm").trim()});await reload("banks","/bank-accounts");S.msg="Account added";R()});
+const bankAct=run(async(id,a)=>{if(a==="del"&&!confirm("Remove this bank account?"))return;a==="del"?await api("/bank-accounts/"+id,"DELETE"):await api("/bank-accounts/"+id+"/primary","POST");await reload("banks","/bank-accounts");R()});
+const addBen=run(async()=>{await api("/beneficiaries","POST",{full_name:val("bf").trim(),bank_name:val("bb"),account_number:val("ba").trim(),nickname:val("bk2").trim()});await reload("bens","/beneficiaries");S.msg="Beneficiary added";R()});
+const delBen=run(async id=>{if(!confirm("Remove this beneficiary?"))return;await api("/beneficiaries/"+id,"DELETE");await reload("bens","/beneficiaries");R()});
+const face=run(async()=>{await api("/security/face-id","POST",{enabled:!S.pf.face_id_enabled});await reload("pf","/profile");R()});
+const chPin=run(async()=>{await api("/security/pin","POST",{currentPin:val("cp1"),newPin:val("np1")});await reload("pf","/profile");S.msg="PIN updated";R()});
+const chPw=run(async()=>{await api("/security/password","POST",{currentPassword:val("cw"),newPassword:val("nw")});await reload("pf","/profile");S.msg="Password updated";R()});
+const sendReview=run(async()=>{if(!+val("rt"))throw new Error("Pick a star rating");await api("/reviews","POST",{rating:+val("rt"),review_text:val("rv").trim()});S.sub=null;S.msg="Thank you for your feedback";R()});
+const sendTix=run(async()=>{await api("/support/tickets","POST",{subject:val("sj").trim(),message:val("sm").trim()});await reload("tix","/support/tickets");S.msg="Message sent. We’ll reply by email.";R()});
+const shareRef=c=>{const t="Join me on Tucksave with my code "+c;navigator.share?navigator.share({text:t}).catch(()=>{}):cp(t,{})};
+const bankSel=id=>`<select id="${id}">${BANKS.map(b=>`<option>${b}</option>`).join("")}</select>`;
+const sh=(t,sub,body)=>`<div class="top"><button class="ic" onclick="back()" aria-label="Back">${I.back}</button></div><h1>${t}</h1>${sub?`<p class="sub">${sub}</p>`:""}${body}`;
+function profileV(){const p=S.pf||{},idv=(p.identity||{}).status||"pending";
+ if(S.sub==="profile")return sh("Personal details","Your name matches your ID, so it can’t be changed here.",`<label>Full name</label><input value="${esc(p.full_name)}" disabled><label>Sign-in</label><input value="${esc(p.contact)}" disabled><label for="em">Email</label><input id="em" type="email" value="${esc(p.email)}" autocomplete="email"><label for="ph">Phone number</label><input id="ph" type="tel" value="${esc(p.phone_number)}" placeholder="08012345678" autocomplete="tel">${E()}${OK()}<button onclick="saveProf()">Save changes</button>`);
+ if(S.sub==="id"){const i=p.identity||{};return sh("Identity verification","We check your BVN or NIN to keep accounts and payouts safe.",`<div class="card"><div class="row"><span>Status</span><span class="chip ${i.status==="verified"?"ok":i.status==="rejected"?"bad":""}">${esc(i.status)}</span></div>${i.document_type?`<div class="row"><span>Document</span><b>${esc(i.document_type)} ending ${esc(i.document_last4)}</b></div>`:""}${i.verified_at?`<div class="row"><span>Verified on</span><b>${dt(i.verified_at)}</b></div>`:""}</div>`)}
+ if(S.sub==="banks")return sh("Bank accounts","Accounts you can send payouts to.",`${S.banks.map(b=>`<div class="card"><div class="top"><b>${esc(b.bank_name)} ${mask(b.account_number)}</b>${b.is_primary?`<span class="chip ok">Primary</span>`:""}</div><p class="mu">${esc(b.account_name)}${b.is_verified?" · Verified":""}</p><div style="display:flex;gap:8px;margin-top:12px">${b.is_primary?"":`<button class="s sm" onclick="bankAct('${esc(b.id)}','pri')">Make primary</button>`}<button class="d sm" onclick="bankAct('${esc(b.id)}','del')">Remove</button></div></div>`).join("")||`<div class="card empty mu">No bank accounts yet</div>`}<h2>Add an account</h2><label for="bn">Bank</label>${bankSel("bn")}<label for="an">Account number</label><input id="an" inputmode="numeric" maxlength="10"><label for="nm">Account name</label><input id="nm">${E()}${OK()}<button onclick="addBank()">Add account</button>`);
+ if(S.sub==="bens")return sh("Beneficiaries","People you pay often, such as a student or a staff member.",`${S.bens.map(b=>`<div class="card"><div class="top"><b>${esc(b.nickname||b.full_name)}</b><button class="d sm" onclick="delBen('${esc(b.id)}')">Remove</button></div><p class="mu">${esc(b.full_name)} · ${esc(b.bank_name||"")} ${mask(b.account_number)}</p></div>`).join("")||`<div class="card empty mu">No beneficiaries yet</div>`}<h2>Add a beneficiary</h2><label for="bf">Full name</label><input id="bf"><label for="bb">Bank</label>${bankSel("bb")}<label for="ba">Account number</label><input id="ba" inputmode="numeric" maxlength="10"><label for="bk2">Nickname <span class="mu">(optional)</span></label><input id="bk2" placeholder="e.g. Adebowale">${E()}${OK()}<button onclick="addBen()">Save beneficiary</button>`);
+ if(S.sub==="sec")return sh("Security","",`<div class="card"><div class="top"><div><b>Face ID</b><p class="mu">Unlock with your face on supported phones. In a browser this only saves your preference.</p></div><div class="pills" style="margin:0"><button class="${p.face_id_enabled?"on":""}" aria-pressed="${!!p.face_id_enabled}" onclick="face()">${p.face_id_enabled?"On":"Off"}</button></div></div></div>${E()}${OK()}<h2>Change PIN</h2><label for="cp1">Current PIN</label><input id="cp1" type="password" inputmode="numeric" maxlength="4"><label for="np1">New PIN</label><input id="np1" type="password" inputmode="numeric" maxlength="4"><button onclick="chPin()">Update PIN</button><p class="mu">${p.pin_updated_at?"Last changed "+dt(p.pin_updated_at):""}</p><h2>Change password</h2><label for="cw">Current password</label><input id="cw" type="password" autocomplete="current-password"><label for="nw">New password</label><input id="nw" type="password" autocomplete="new-password"><button onclick="chPw()">Update password</button><p class="mu">${p.password_updated_at?"Last changed "+dt(p.password_updated_at):""}</p>`);
+ if(S.sub==="ref"){const r=S.ref||{};return sh("Refer and earn","Share your code. It counts once your friend signs up and verifies their identity.",`<div class="card"><p class="mu">Your code</p><code style="font-size:22px;font-weight:700;letter-spacing:.1em">${esc(r.code)}</code><button onclick="cp('${esc(r.code)}',this)">Copy</button><button class="s" onclick="shareRef('${esc(r.code)}')">Share</button></div><div class="card"><div class="row"><span>Friends invited</span><b>${esc(r.invited)}</b></div><div class="row"><span>Completed</span><b>${esc(r.completed)}</b></div><div class="row"><span>Rewards earned</span><b>${fm(r.rewards||0,"NGN")}</b></div></div>`)}
+ if(S.sub==="review")return sh("Rate Tucksave","How are we doing?",`<input type="hidden" id="rt" value="0"><div class="pills">${[1,2,3,4,5].map(n=>`<button onclick="pick('rt',${n},this)" aria-label="${n} stars">${"★".repeat(n)}</button>`).join("")}</div><label for="rv">Tell us more <span class="mu">(optional)</span></label><textarea id="rv" rows="4" maxlength="2000"></textarea>${E()}<button onclick="sendReview()">Send feedback</button>`);
+ if(S.sub==="help")return sh("Help and support","Send us a message and we’ll reply by email.",`<label for="sj">Subject</label><input id="sj" maxlength="200"><label for="sm">Message</label><textarea id="sm" rows="4" maxlength="2000"></textarea>${E()}${OK()}<button onclick="sendTix()">Send message</button><h2>Your messages</h2>${S.tix.map(t=>`<div class="card"><div class="top"><b>${esc(t.subject)}</b><span class="chip">${esc(t.status.replace("_"," "))}</span></div><p class="mu">${dt(t.created_at)}</p></div>`).join("")||`<div class="card empty mu">No messages yet</div>`}`);
+ const row=(k,l,h="")=>`<button class="lrow" onclick="openSub('${k}')"><span>${l}</span><span class="mu">${h}</span></button>`;
+ return`<div class="top">${logo}</div><div class="who"><span class="av">${esc(ini(p.full_name||p.contact))}</span><div><h1 style="margin:0;font-size:24px">${esc(p.full_name||"Your profile")}</h1><p class="mu">${esc(p.email||p.contact)}</p></div></div>${OK()}${E()}
+ ${row("profile","Personal details")}${row("id","Identity verification",`<span class="chip ${idv==="verified"?"ok":idv==="rejected"?"bad":""}">${esc(idv)}</span>`)}${row("banks","Bank accounts")}${row("bens","Beneficiaries")}${row("sec","Security")}${row("ref","Refer and earn")}${row("review","Rate Tucksave")}${row("help","Help and support")}
+ <button class="s" onclick="logout()" style="margin-top:22px">Log out</button>`}
+(async()=>{if(S.tok){try{await load();return}catch{setTok(null)}}R()})();
+</script></body></html>

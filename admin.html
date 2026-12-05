@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#20204A">
+<title>Tucksave Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F3FA;--card:#fff;--field:#fff;--tx:#1A1A3D;--mu:#686888;--br:#E3E1F0;--ink:#20204A;--gold:#FFB627;--ok:#1F9E75;--bad:#D6453A;--hd:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10102A;--card:#1A1A3A;--field:#14142F;--tx:#EEEDFA;--mu:#9C9ABF;--br:#2D2D56;--ink:#27275C;--bad:#FF7F73;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{max-width:1040px;margin:0 auto;padding:max(20px,env(safe-area-inset-top,0px)) 20px 60px}#app.login{max-width:400px;padding-top:12vh}
+h1{font:700 30px/1.1 var(--hd);letter-spacing:-.02em;margin:18px 0 8px}h2{font:700 18px/1.2 var(--hd);margin:32px 0 4px}p{margin:4px 0}.mu{color:var(--mu);font-size:14px}.sub{color:var(--mu);margin:0 0 22px}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px var(--hd)}.lg{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--ink)}
+.badge{font:600 12px Figtree;padding:4px 10px;border-radius:999px;background:var(--gold);color:#20204A}
+label{display:block;font-size:14px;font-weight:500;margin:0 0 6px}
+input{width:100%;padding:14px;border:1.5px solid var(--br);border-radius:14px;background:var(--field);color:var(--tx);font:inherit;margin:0 0 16px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{font:600 15px Figtree,system-ui,sans-serif;border:0;border-radius:999px;padding:13px 20px;background:var(--gold);color:#20204A;cursor:pointer;width:100%;margin-top:6px}
+button.s{background:transparent;color:var(--tx);border:1.5px solid var(--br)}button.sm{width:auto;padding:7px 14px;font-size:13px;margin:0 6px 0 0}button:disabled{opacity:.5;cursor:wait}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin:0 0 8px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.top .acts{display:flex;gap:8px;align-items:center}.top .acts button{width:auto;margin:0}
+.dash{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:18px}@media (max-width:720px){.dash{grid-template-columns:1fr 1fr}.dash .hero{grid-column:1/-1}}
+.hero{background:var(--ink);color:#fff;border-radius:28px;padding:22px}.hero .mu{color:#B9B8DD}.big{font:700 38px/1.05 var(--hd);letter-spacing:-.03em;margin:12px 0 0}
+.cur{display:flex;background:#ffffff1f;border-radius:999px;padding:3px;gap:2px}.cur button{width:auto;margin:0;padding:6px 13px;font-size:13px;background:transparent;color:#D5D4EE}.cur button.on{background:var(--gold);color:#20204A}
+.stat{background:var(--card);border:1px solid var(--br);border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}.stat b{font:700 30px var(--hd);letter-spacing:-.02em}
+.card{background:var(--card);border:1px solid var(--br);border-radius:20px;padding:6px 10px;margin:10px 0}.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th{font-weight:500;color:var(--mu);font-size:13px}td,th{text-align:left;padding:12px 10px;border-bottom:1px solid var(--br);white-space:nowrap}tr:last-child td{border:0}td.n,th.n{text-align:right}td b{font-weight:600}
+.empty{padding:26px 10px;text-align:center;color:var(--mu)}
+.chip{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--mu)}.chip.approved{color:var(--ok)}.chip.pending{color:#B27700}.chip.rejected{color:var(--bad)}
+@media (prefers-color-scheme:dark){.chip.pending{color:var(--gold)}}
+</style></head><body><div style="text-align:center;font:500 13px Figtree,system-ui,sans-serif;padding:8px 12px;background:#FFB627;color:#20204A">Demo mode: sample data. Any email and password works. Approving a payout only changes this page.</div><div id="app"></div>
+<script>
+// DEMO MODE: an in-page mock server with sample data so the admin page runs on its own. Nothing here is real.
+(()=>{const real=window.fetch.bind(window),day=n=>new Date(Date.now()+n*864e5).toISOString();
+const A="T"+"9kXq2LmN4vB7yHs3WdR8cZpE5tJ6aUfG1o".slice(0,33);
+const pe=[
+ {id:"a1",amount:5e6,due_date:day(0),status:"pending_approval",title:"Food",currency:"NGN",dest_bank:"Opay",dest_account:"8399123456",contact:"chidi@mail.com"},
+ {id:"a2",amount:83e5,due_date:day(0),status:"pending_approval",title:"Adebowale’s allowance",currency:"NGN",dest_bank:"GTBank",dest_account:"0123456789",contact:"amaka.eze@mail.com"},
+ {id:"a3",amount:12e7,due_date:day(1),status:"pending_approval",title:"Staff salaries",currency:"NGN",dest_bank:"Moniepoint",dest_account:"8123456789",contact:"ops@brightstores.ng"},
+ {id:"a4",amount:25e6,due_date:day(1),status:"pending_approval",title:"School fees",currency:"NGN",dest_bank:"Kuda",dest_account:"2012345678",contact:"08031234412"},
+ {id:"a5",amount:4e8,due_date:day(2),status:"pending_approval",title:"Rent",currency:"USDT",dest_address:A,contact:"ife@mail.com"}];
+const hi=[
+ {id:"s1",amount:83e5,sent_at:day(-30),title:"Adebowale’s allowance",currency:"NGN",dest_bank:"GTBank",dest_account:"0123456789",contact:"amaka.eze@mail.com"},
+ {id:"s2",amount:5e6,sent_at:day(-30),title:"Food",currency:"NGN",dest_bank:"Opay",dest_account:"8399123456",contact:"chidi@mail.com"},
+ {id:"s3",amount:12e7,sent_at:day(-31),title:"Staff salaries",currency:"NGN",dest_bank:"Moniepoint",dest_account:"8123456789",contact:"ops@brightstores.ng"},
+ {id:"s4",amount:4e8,sent_at:day(-32),title:"Rent",currency:"USDT",dest_address:A,contact:"ife@mail.com"}];
+const inf=[["chidi@mail.com","NGN",3e8,-40],["amaka.eze@mail.com","NGN",5e8,-38],["ops@brightstores.ng","NGN",72e8,-35],["ife@mail.com","USDT",24e8,-34],["08031234412","NGN",3e8,-12],["ops@brightstores.ng","NGN",36e8,-3],["tunde.a@mail.com","USDT",5e8,-1]].map(([contact,currency,amount,d],i)=>({contact,currency,amount,created_at:day(d),ref:"r"+i})).reverse();
+const us=[["Chidi Okafor","chidi@mail.com","approved",-60],["Amaka Eze","amaka.eze@mail.com","approved",-55],["Bright Stores Ltd","ops@brightstores.ng","approved",-50],["Ife Balogun","ife@mail.com","approved",-45],["Tunde Adeyemi","tunde.a@mail.com","pending",-2],[null,"08055501234","none",-1]].map(([full_name,contact,kyc_status,d],i)=>({id:"u"+i,full_name,contact,kyc_status,created_at:day(d)}));
+let held={NGN:1.85e9,USDT:5.2e9};
+const E=(s,m)=>{throw{s,m}};
+function route(p,m,b,h,q){
+ if(p==="/auth/login"){if(!b.contact||!b.password)E(401,"Invalid credentials");return{token:"demo-admin"}}
+ if(h!=="Bearer demo-admin")E(401,"Session expired. Log in again.");
+ if(p==="/admin/stats"){const g={};pe.forEach(x=>{g[x.currency]=g[x.currency]||{currency:x.currency,n:0,amount:0};g[x.currency].n++;g[x.currency].amount+=x.amount});
+  return{held:Object.entries(held).map(([currency,total])=>({currency,total})),pending:Object.values(g),users:String(us.length)}}
+ if(p==="/admin/payouts")return(q.get("status")==="sent"?hi:pe).slice();
+ if(p==="/admin/inflow")return inf;if(p==="/admin/users")return us;
+ const r=p.match(/^\/admin\/payouts\/([^/]+)\/(approve|reject)$/);
+ if(r){const i=pe.findIndex(x=>x.id===r[1]);if(i<0)E(409,"Payout is not pending approval");const[x]=pe.splice(i,1);
+  if(r[2]==="approve"){hi.unshift({...x,status:"sent",sent_at:new Date().toISOString()});held[x.currency]-=x.amount}return{ok:true}}
+ E(404,"Not available in demo")}
+window.fetch=async(url,o={})=>{if(typeof url!=="string"||!url.startsWith("/"))return real(url,o);
+ try{const[p,qs]=url.split("?"),j=route(p,o.method||"GET",o.body?JSON.parse(o.body):{},(o.headers||{}).Authorization,new URLSearchParams(qs||""));return new Response(JSON.stringify(j),{status:200,headers:{"Content-Type":"application/json"}})}
+ catch(e){if(!e||!e.s)throw e;return new Response(JSON.stringify({error:e.m}),{status:e.s,headers:{"Content-Type":"application/json"}})}}})();
+</script>
+<script>
+const U={NGN:100,USDT:1e6};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fm=(n,c)=>(c==="USDT"?"USDT ":"₦")+(Number(n)/U[c]).toLocaleString("en-US",{maximumFractionDigits:2});
+const dt=d=>new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}),$=i=>document.getElementById(i),val=i=>($(i)||{}).value||"";
+const to=x=>x.dest_bank?x.dest_bank+" "+x.dest_account:x.dest_address;
+const LOGO='<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="#FFB627"><rect x="1" y="2" width="4" height="18" rx="2"/><rect x="7" y="5" width="4" height="15" rx="2" opacity=".85"/><rect x="13" y="9" width="4" height="11" rx="2" opacity=".7"/><rect x="19" y="14" width="3" height="6" rx="1.5" opacity=".55"/></g></svg>';
+const brand=`<div class="brand"><span class="lg">${LOGO}</span>Tucksave <span class="badge">Admin</span></div>`;
+let S={tok:null,d:null,err:"",busy:false,cur:"NGN"};
+try{S.tok=sessionStorage.getItem("admin_t")}catch{}   // separate key: never shares a session with the customer app
+async function api(p,m="GET",b){const r=await fetch(p,{method:m,headers:{"Content-Type":"application/json",...(S.tok?{Authorization:"Bearer "+S.tok}:{})},body:b?JSON.stringify(b):undefined});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||"Request failed"),{s:r.status});return j}
+function setTok(t){S.tok=t;try{t?sessionStorage.setItem("admin_t",t):sessionStorage.removeItem("admin_t")}catch{}}
+function logout(){setTok(null);S.d=null;S.err="";R()}
+async function load(){const g=p=>api(p);const [st,pe,hi,inf,us]=await Promise.all([g("/admin/stats"),g("/admin/payouts"),g("/admin/payouts?status=sent"),g("/admin/inflow"),g("/admin/users")]);S.d={st,pe,hi,inf,us,at:new Date()};}
+async function go(fn){S.err="";S.busy=true;R();try{await fn()}catch(e){if(e.s===401||e.s===403){setTok(null);S.d=null;S.err=e.s===403?"This account isn’t an admin.":"Session expired. Log in again."}else S.err=e.message}S.busy=false;R()}
+const login=()=>go(async()=>{const r=await api("/auth/login","POST",{contact:val("c"),password:val("p")});setTok(r.token);await load()});
+const refresh=()=>go(load);
+const setCur=c=>{S.cur=c;R()};
+const act=(i,a)=>{const x=S.d.pe[i];if(a==="approve"&&!confirm(`Send ${fm(x.amount,x.currency)} to ${to(x)} for ${x.contact}?`))return;go(async()=>{await api("/admin/payouts/"+x.id+"/"+a,"POST");await load()})};
+const T=(h,rows,n=[])=>`<div class="card tw"><table><tr>${h.map((x,i)=>`<th class="${n.includes(i)?"n":""}">${x}</th>`).join("")}</tr>${rows||`<tr><td class="empty" colspan="${h.length}">Nothing here yet</td></tr>`}</table></div>`;
+function R(){const A=$("app"),E=`<p class="err" role="alert">${esc(S.err)}</p>`,d=S.d;A.className=d?"":"login";
+ if(!d){A.innerHTML=`${brand}<h1>Payment team sign-in</h1><p class="sub">Approve payouts and watch money in and out.</p><label for="c">Email or phone</label><input id="c" autocomplete="username"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">${E}<button onclick="login()" ${S.busy?"disabled":""}>Log in</button>`;return}
+ const c=S.cur,held=d.st.held.find(x=>x.currency===c),pend=d.st.pending.find(x=>x.currency===c),b=S.busy?"disabled":"";
+ A.innerHTML=`<div class="top">${brand}<div class="acts"><span class="mu">Updated ${d.at.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</span><button class="s sm" onclick="refresh()" ${b}>Refresh</button><button class="s sm" onclick="logout()">Log out</button></div></div>${E}
+ <div class="dash"><div class="hero"><div class="top"><p class="mu">Total money held</p><div class="cur" role="group" aria-label="Currency">${[["NGN","₦ Naira"],["USDT","USDT"]].map(([k,l])=>`<button class="${c===k?"on":""}" aria-pressed="${c===k}" onclick="setCur('${k}')">${l}</button>`).join("")}</div></div><div class="big">${fm(held?held.total:0,c)}</div><p class="mu" style="margin-top:10px">${pend?`${esc(pend.n)} payouts waiting, worth ${fm(pend.amount,c)}`:"No payouts waiting"}</p></div>
+ <div class="stat"><p class="mu">Awaiting approval</p><b>${d.pe.length}</b></div><div class="stat"><p class="mu">Customers</p><b>${esc(d.st.users)}</b></div></div>
+ <h2>Payouts awaiting approval</h2><p class="mu">Each one is sent only after you approve it.</p>${T(["Customer","Plan","Amount","Paid to","Due",""],d.pe.map((x,i)=>`<tr><td>${esc(x.contact)}</td><td>${esc(x.title)}</td><td><b>${fm(x.amount,x.currency)}</b></td><td>${esc(to(x))}</td><td>${dt(x.due_date)}</td><td class="n"><button class="sm" ${b} onclick="act(${i},'approve')">Approve and send</button><button class="sm s" ${b} onclick="act(${i},'reject')">Reject</button></td></tr>`).join(""),[5])}
+ <h2>Payouts sent</h2>${T(["Sent","Customer","Plan","Amount","Paid to"],d.hi.map(x=>`<tr><td>${dt(x.sent_at)}</td><td>${esc(x.contact)}</td><td>${esc(x.title)}</td><td><b>${fm(x.amount,x.currency)}</b></td><td>${esc(to(x))}</td></tr>`).join(""))}
+ <h2>Money in</h2>${T(["Date","Customer","Amount"],d.inf.map(x=>`<tr><td>${dt(x.created_at)}</td><td>${esc(x.contact)}</td><td><b>${fm(x.amount,x.currency)}</b></td></tr>`).join(""),[2])}
+ <h2>Customers</h2>${T(["Name","Contact","Identity check","Joined"],d.us.map(x=>`<tr><td>${esc(x.full_name||"Not provided")}</td><td>${esc(x.contact)}</td><td><span class="chip ${esc(x.kyc_status)}">${esc(x.kyc_status==="none"?"not started":x.kyc_status)}</span></td><td>${dt(x.created_at)}</td></tr>`).join(""))}`}
+if(S.tok)go(load);else R();
+setInterval(()=>{if(S.d&&!S.busy)load().then(R).catch(()=>{})},60000);
+</script></body></html>
